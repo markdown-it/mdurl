@@ -694,6 +694,24 @@ export default {
     slashes: true
   },
 
+  // Zone identifiers are part of bracketed IPv6 hosts, not host delimiters.
+  'http://[fe80::1%25eth0]/x': {
+    protocol: 'http:',
+    slashes: true,
+    hostname: 'fe80::1%25eth0',
+    pathname: '/x'
+  },
+
+  'http://[fe80::1%25eth0]:8080/x?q=1#h': {
+    protocol: 'http:',
+    slashes: true,
+    hostname: 'fe80::1%25eth0',
+    port: '8080',
+    pathname: '/x',
+    search: '?q=1',
+    hash: '#h'
+  },
+
   // `?` and `#` in search only
   'http://ex.com/fooA100%mBr?abc=the%231?&foo=bar#frag': {
     protocol: 'http:',
